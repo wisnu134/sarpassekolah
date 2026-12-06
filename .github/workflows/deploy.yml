@@ -1,0 +1,30 @@
+name: Deploy ke cPanel
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Upload via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.ftp.simpraschool.my.id }}
+          username: ${{ secrets.sarpas@simpraschool.my.id }}
+          password: ${{ secrets._8?+HL-kVW^]A@?A }}
+          protocol: ftps
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            wp-config.php
+            wp-content/uploads/**
+            wp-content/cache/**
+            .htaccess
+            *.zip
+            php.ini
