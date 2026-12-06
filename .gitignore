@@ -1,0 +1,7 @@
+# WordPress configuration (contains database credentials & salts)
+wp-config.php
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
